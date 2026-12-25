@@ -29,6 +29,8 @@ const _flagClip =
     '<clipPath id="a"><circle cx="256" cy="256" r="256"/></clipPath>'
     '<g clip-path="url(#a)">';
 
+String _flagAssetCode(String code) => code == 'tw' ? 'cn' : code;
+
 double outboundExitHeight(
   BuildContext context, {
   required AppTextStyle ip,
@@ -407,8 +409,8 @@ class _CountryBadgeState extends State<_CountryBadge>
       code,
       FlagGlobe.load(
         bundle: DefaultAssetBundle.of(context),
-        from: _shown!,
-        to: code,
+        from: _flagAssetCode(_shown!),
+        to: _flagAssetCode(code),
         pixels: (widget.size * MediaQuery.devicePixelRatioOf(context) * 2)
             .ceil(),
       ),
@@ -570,7 +572,7 @@ class _CircleFlag extends StatelessWidget {
     // Only the package's assets are used: its widget cannot rasterize, so the
     // SVG mask would cost two offscreen layers on every frame.
     return SvgPicture(
-      _CircleFlagLoader(code),
+      _CircleFlagLoader(_flagAssetCode(code)),
       width: size,
       height: size,
       renderingStrategy: RenderingStrategy.raster,

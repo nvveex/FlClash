@@ -380,17 +380,17 @@ void main() {
   });
 
   group('the exit address', () {
-    testWidgets('shows with its country, type, quality and organization', (
-      tester,
-    ) async {
-      await tester.pumpWidget(_app((_, _) async => _residential));
+    testWidgets('shows exit details with the CN flag for TW', (tester) async {
+      final app = _app((_, _) async => _residential, countryCode: 'TW');
+      await tester.pumpWidget(app);
       await tester.pump();
 
       expect(find.text(_ip), findsOneWidget);
-      expect(
-        tester.widget<SvgPicture>(_flag('GB')).renderingStrategy,
-        RenderingStrategy.raster,
-      );
+      final flag = tester.widget<SvgPicture>(_flag('TW'));
+      final loader = flag.bytesLoader as SvgAssetLoader;
+      expect(loader.packageName, 'circle_flags');
+      expect(loader.assetName, 'assets/svg/cn.svg');
+      expect(flag.renderingStrategy, RenderingStrategy.raster);
       expect(_chip(tester, 'Home').tone, DashboardChipTone.idle);
       expect(find.bySemanticsLabel(RegExp('Residential')), findsOneWidget);
       expect(_chip(tester, 'Good').tone, DashboardChipTone.ok);
